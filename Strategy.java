@@ -1,6 +1,6 @@
 
 /**
- * Write a description of interface Strategy here.
+ * The framework for a Strategy to play 101 and You're Done
  *
  * @author  APCS-A @ HB
  * @version 2026-12
@@ -21,7 +21,7 @@ public interface Strategy
      *  
      *  @param   roll  An integer 1 .. 6 representing a die roll
      */
-    public int processRoll(int roll);
+    public void processRoll(int roll);
     
     /**
      *  Returns the current total score for the Strategy
@@ -34,6 +34,6 @@ public interface Strategy
      *  Writes a one-line report showing the Strategy name
      *  and the current score.
      */
-    public void report();
+    public void reset();
     
 }

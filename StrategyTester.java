@@ -37,10 +37,13 @@ public class StrategyTester
             int roll = kbd.nextInt();
             
             // have your Strategy process that roll
+            strat.processRoll(roll);
             
             // Report the current score
-            
+            System.out.println (roll + " --> " + strat.getScore());
         }
+        
+        strat.reset();
     }
 
     /**
@@ -63,13 +66,16 @@ public class StrategyTester
 
         // read the game plays from the file, one game per line
         while (input.hasNext())  {
+            // reset the Strategy to the beginning
+            strat.reset();
+            
             // read a line, play the game. 
             // Structure: six integers, separated by spaces, followed by short text description
             for (int i = 1; i <= 6; i++)   {
                 int roll = input.nextInt();
                 strat.processRoll(roll);
                 int score = strat.getScore();
-                System.out.print(roll + " --> " + score + "   ");
+                System.out.print(roll + " --> " + score + "  \t");
             }
             //  The description - read it and clear the input line
             String description = input.nextLine();
@@ -98,7 +104,7 @@ public class StrategyTester
     public static void main (String[] args)
     {
         // Insert your Strategy name here and uncomment the next two lines
-        // Strategy myStrat = new _______
+        Strategy myStrat = new StrategyRandom();
         StrategyTester myTester = new StrategyTester(myStrat);
 
         myTester.kbd = new Scanner(System.in);
@@ -118,6 +124,7 @@ public class StrategyTester
                     myTester.runRolls();
                     break;
                 case 2:
+                    System.out.print("File name : ");
                     String fname = myTester.kbd.nextLine();    // NOW it is reading the file name!
                     myTester.runFile(fname);
                     break;
