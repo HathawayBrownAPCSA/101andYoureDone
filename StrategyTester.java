@@ -98,7 +98,51 @@ public class StrategyTester
      */
     public void runRandom(int numGames, boolean report)
     {
+        int overs = 0;       // counts the number of times the Stragey went over 100
+        int totalScore = 0;  // tracks the total score of non-over games in order to calculate an average
+        int perfect = 0;     // counts the number of 
+        for (int game = 1; game <= numGames; game++)
+        {
+            // reset the Strategy to the beginning
+            strat.reset();
+            int finalScore = 0;
+            
+            // read a line, play the game. 
+            // Structure: six integers, separated by spaces, followed by short text description
+            for (int i = 1; i <= 6; i++)   {
+                int roll = (int)(Math.random() * 6) + 1;
+                strat.processRoll(roll);
+                int score = strat.getScore();
+                if (report)  {
+                    System.out.print(roll + " --> " + score + "  \t");
+                }
+                if (i == 6)  {
+                    finalScore = score;
+                }
+            }
+            if (report) {
+                System.out.println();          // start a new line of the report
+            }
+            
+            // Keep track of the results
+            if (finalScore > 100) {            // You went over 100
+                overs++;
+            }
+            else {
+                totalScore += finalScore;
+                if (finalScore == 100) {       // You got a perfect 100
+                    perfect++;
+                }
+            }
 
+        }
+        
+        // Final reporting
+        double average = (double)totalScore / (numGames - overs);
+        System.out.println ("\n\n" + numGames + " games played.");
+        System.out.println ("Went over 100 " + overs + " times.");
+        System.out.println ("Average score in the other " + (numGames - overs) + " games: " + average);
+        System.out.println ("Perfect score of 100: " + perfect + " times.");
     }
 
     public static void main (String[] args)
