@@ -100,7 +100,7 @@ public class StrategyTester
     {
         int overs = 0;       // counts the number of times the Stragey went over 100
         int totalScore = 0;  // tracks the total score of non-over games in order to calculate an average
-        int perfect = 0;     // counts the number of 
+        int perfect = 0;     // counts the number of times that it ended with exactly 100 points
         for (int game = 1; game <= numGames; game++)
         {
             // reset the Strategy to the beginning
